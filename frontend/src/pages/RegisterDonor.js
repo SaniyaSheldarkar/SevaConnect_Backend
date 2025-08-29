@@ -33,17 +33,22 @@ const RegisterDonor = () => {
         body: JSON.stringify(form),
       });
 
-      const data = await res.json();
-
       if (!res.ok) {
+        // handle server-side errors
+        const data = await res.json();
         throw new Error(data.message || "Registration failed");
       }
 
+      const data = await res.json();
       console.log("Donor registered successfully:", data);
       navigate("/login"); // Redirect after success
     } catch (err) {
       console.error("Error registering donor:", err.message);
-      setError(err.message);
+      if (err.message === "Failed to fetch") {
+        setError("Cannot connect to server. Is backend running?");
+      } else {
+        setError(err.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -55,9 +60,11 @@ const RegisterDonor = () => {
         <h2 className="text-3xl font-bold text-green-900 mb-6 text-center">
           Donor Registration
         </h2>
+
         {error && (
           <p className="text-red-600 text-sm mb-3 text-center">{error}</p>
         )}
+
         <form className="space-y-4" onSubmit={handleSubmit}>
           <input
             type="text"
@@ -109,6 +116,7 @@ const RegisterDonor = () => {
             placeholder="Preferences (optional)"
             className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-900"
           />
+
           <button
             type="submit"
             disabled={loading}

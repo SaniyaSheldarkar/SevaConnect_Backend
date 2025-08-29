@@ -6,6 +6,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import NGODashboard from "./pages/NGO/NGODashboard"; // NGO Dashboard
 
 // Components
 import Navbar from "./components/Navbar";
@@ -40,6 +41,7 @@ function App() {
           <Route path="/" element={<HomePageWrapper />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/ngo/dashboard" element={<NGODashboard />} /> {/* NGO Dashboard Route */}
         </Routes>
       </Layout>
     </Router>

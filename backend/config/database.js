@@ -1,6 +1,6 @@
 const { Sequelize } = require("sequelize");
 
-const sequelize = new Sequelize("sevaconnect", "root", "Yash@2004", {
+const sequelize = new Sequelize("sevaconnect", "root", "root123", {
   host: "localhost",
   dialect: "mysql",
 });
